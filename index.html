@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Deal Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Sales Tool</p>
+        <h1>Live Deal Calculator</h1>
+        <p class="subtitle">
+          Calculate deal value, discount impact, profit margin, commission and final payable amount in real time.
+        </p>
+      </div>
+      <div class="badge">Live Preview</div>
+    </section>
+
+    <section class="grid">
+      <form class="card form-card" id="dealForm">
+        <h2>Deal Inputs</h2>
+
+        <label>
+          Deal / Vessel / Project Name
+          <input type="text" id="dealName" placeholder="Example: MR Tanker Charter Deal" value="Sample Deal" />
+        </label>
+
+        <div class="two-col">
+          <label>
+            Quantity / Days
+            <input type="number" id="quantity" min="0" step="1" value="30" />
+          </label>
+
+          <label>
+            Rate / Unit Price
+            <input type="number" id="unitPrice" min="0" step="0.01" value="25000" />
+          </label>
+        </div>
+
+        <div class="two-col">
+          <label>
+            Discount %
+            <input type="number" id="discount" min="0" max="100" step="0.1" value="5" />
+          </label>
+
+          <label>
+            Cost %
+            <input type="number" id="costPercent" min="0" max="100" step="0.1" value="70" />
+          </label>
+        </div>
+
+        <div class="two-col">
+          <label>
+            Commission %
+            <input type="number" id="commission" min="0" max="100" step="0.1" value="2" />
+          </label>
+
+          <label>
+            Tax / VAT %
+            <input type="number" id="tax" min="0" max="100" step="0.1" value="5" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="resetBtn">Reset</button>
+          <button type="button" id="copyBtn">Copy Summary</button>
+        </div>
+      </form>
+
+      <section class="card results-card">
+        <h2>Live Results</h2>
+        <div class="deal-title" id="resultDealName">Sample Deal</div>
+
+        <div class="result-list">
+          <div><span>Gross Deal Value</span><strong id="grossValue">$750,000.00</strong></div>
+          <div><span>Discount Amount</span><strong id="discountAmount">$37,500.00</strong></div>
+          <div><span>Net Revenue</span><strong id="netRevenue">$712,500.00</strong></div>
+          <div><span>Estimated Cost</span><strong id="estimatedCost">$498,750.00</strong></div>
+          <div><span>Gross Profit</span><strong id="grossProfit">$213,750.00</strong></div>
+          <div><span>Profit Margin</span><strong id="profitMargin">30.00%</strong></div>
+          <div><span>Commission Payable</span><strong id="commissionPayable">$14,250.00</strong></div>
+          <div><span>Tax / VAT</span><strong id="taxAmount">$35,625.00</strong></div>
+        </div>
+
+        <div class="final-box">
+          <span>Final Payable</span>
+          <strong id="finalPayable">$748,125.00</strong>
+        </div>
+
+        <p class="note" id="dealAdvice">
+          Healthy margin. Deal looks commercially acceptable.
+        </p>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
